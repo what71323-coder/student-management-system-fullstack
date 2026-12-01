@@ -1,0 +1,19 @@
+ .env.example                                       |   2 [32m+[m
+ student-management-api/.gitignore => .gitignore    |   0
+ .postman/resources.yaml                            |   9 [31m-[m
+ student-management-api/README.md => README.md      |   0
+ .../package-lock.json => package-lock.json         | 214 [32m++++++++++++++++++++[m[31m-[m
+ .../package.json => package.json                   |   3 [32m+[m[31m-[m
+ .../New Collection/.resources/definition.yaml      |   1 [31m-[m
+ .../http-localhost-5000-api-students.request.yaml  |  19 [31m--[m
+ postman/globals/workspace.globals.yaml             |   2 [31m-[m
+ server.js                                          |  16 [32m++[m
+ {student-management-api/src => src}/app.js         |   0
+ src/config/db.js                                   |  14 [32m++[m
+ .../src => src}/controllers/studentController.js   | 155 [32m+++++++++[m[31m------[m
+ .../src => src}/data/students.js                   |   0
+ .../src => src}/middleware/logger.js               |   0
+ src/models/Student.js                              |  45 [32m+++++[m
+ .../src => src}/routes/studentRoutes.js            |   0
+ student-management-api/server.js                   |   9 [31m-[m
+ 18 files changed, 389 insertions(+), 100 deletions(-)
