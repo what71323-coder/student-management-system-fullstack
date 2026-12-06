@@ -1,5 +1,7 @@
 ﻿# Student Management System – Full Stack
 
+[![Student Management System CI](https://github.com/what71323-coder/student-management-system-fullstack/actions/workflows/ci.yml/badge.svg)](https://github.com/what71323-coder/student-management-system-fullstack/actions/workflows/ci.yml)
+
 A production-deployed full-stack Student Management System built using React, TypeScript, Node.js, Express.js and MongoDB.
 
 ## Live Application
@@ -20,12 +22,18 @@ A production-deployed full-stack Student Management System built using React, Ty
 - Pagination
 - Responsive React Interface
 - REST API with MongoDB
+- Automated Backend API Testing
+- GitHub Actions CI Pipeline
 - Production Deployment using Vercel and Render
 
 ## Project Structure
 
 ```text
 student-management-system-fullstack/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── client/
 │   ├── src/
@@ -35,11 +43,16 @@ student-management-system-fullstack/
 │
 ├── server/
 │   ├── src/
+│   ├── tests/
+│   │   ├── admin.test.js
+│   │   ├── app.test.js
+│   │   ├── auth.test.js
+│   │   ├── database.test.js
+│   │   └── student.test.js
 │   ├── .env.example
 │   ├── server.js
 │   └── package.json
 │
-├── .gitignore
 └── README.md
 ```
 
@@ -59,6 +72,16 @@ student-management-system-fullstack/
 - Mongoose
 - JWT Authentication
 - bcryptjs
+
+### Testing
+- Jest
+- Supertest
+- MongoDB Memory Server
+
+### CI/CD
+- GitHub Actions
+- Node.js
+- npm
 
 ### Deployment
 - Vercel – Frontend Hosting
@@ -123,6 +146,79 @@ npm run dev
 ```
 
 Frontend runs at `http://localhost:5173`.
+
+## Backend API Testing
+
+The backend uses Jest and Supertest for automated API testing.
+
+### Test Coverage
+
+- Application welcome and health endpoints
+- User registration
+- Login authentication
+- Missing and invalid input validation
+- Duplicate email registration
+- JWT authentication
+- Protected student routes
+- Student creation, retrieval, update and deletion
+- Unauthorized access
+- Admin role authorization
+- Password security checks
+- Temporary MongoDB database connection
+
+### Run Backend Tests
+
+Open a terminal:
+
+```bash
+cd server
+npm install
+npm test
+```
+
+To run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+### Isolated Test Database
+
+Tests use `mongodb-memory-server` to create a temporary MongoDB database.
+
+- Tests do not use the production MongoDB database.
+- Test data is isolated from live application data.
+- A test-only JWT secret is used.
+- The temporary database is disconnected and stopped after testing.
+
+No production database credentials are required to run the automated tests.
+
+## GitHub Actions – Continuous Integration
+
+GitHub Actions automatically checks the project whenever code is pushed to the `main` branch or a pull request targets `main`.
+
+### Workflow File
+
+`.github/workflows/ci.yml`
+
+### Backend CI Job
+
+1. Checks out the repository.
+2. Sets up Node.js 22.
+3. Installs backend dependencies using `npm ci`.
+4. Runs automated backend tests using `npm test`.
+
+### Frontend CI Job
+
+1. Checks out the repository.
+2. Sets up Node.js 22.
+3. Installs frontend dependencies using `npm ci`.
+4. Runs the production build using `npm run build`.
+
+The workflow reports failure if either job fails.
+
+**GitHub Actions Status:**  
+https://github.com/what71323-coder/student-management-system-fullstack/actions
 
 ## Main API Routes
 
@@ -194,6 +290,8 @@ Add screenshots of the following:
 4. Student List
 5. Add/Edit Student
 6. Admin Users Page
+7. Backend API Test Results
+8. GitHub Actions Successful Workflow
 
 ## Author
 
