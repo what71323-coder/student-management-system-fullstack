@@ -13,14 +13,32 @@ A production-deployed full-stack Student Management System built using React, Ty
 
 ## Features
 
+### Authentication and Authorization
 - User Registration and Login
 - JWT Authentication
 - Protected Routes
 - Admin-only Users Page
+
+### Student Management
 - Student CRUD Operations
 - Search, Filter and Sorting
 - Pagination
 - Responsive React Interface
+
+### Profile Image and File Management – Day 41
+- Upload student profile images
+- Cloudinary cloud image storage
+- Image preview before uploading
+- Upload progress indicator
+- Replace existing profile images
+- Remove profile images
+- Persistent image URLs stored in MongoDB
+- JPEG, PNG and WEBP image support
+- Maximum upload size: 5 MB
+- File validation and error handling
+- Automatic cleanup of replaced or deleted Cloudinary images
+
+### Development and Deployment
 - REST API with MongoDB
 - Automated Backend API Testing
 - GitHub Actions CI Pipeline
@@ -44,11 +62,6 @@ student-management-system-fullstack/
 ├── server/
 │   ├── src/
 │   ├── tests/
-│   │   ├── admin.test.js
-│   │   ├── app.test.js
-│   │   ├── auth.test.js
-│   │   ├── database.test.js
-│   │   └── student.test.js
 │   ├── .env.example
 │   ├── server.js
 │   └── package.json
@@ -72,6 +85,11 @@ student-management-system-fullstack/
 - Mongoose
 - JWT Authentication
 - bcryptjs
+- Multer
+
+### Image Storage
+- Cloudinary
+- Cloudinary Node.js SDK
 
 ### Testing
 - Jest
@@ -87,6 +105,7 @@ student-management-system-fullstack/
 - Vercel – Frontend Hosting
 - Render – Backend Hosting
 - MongoDB Atlas – Cloud Database
+- Cloudinary – Image Storage
 
 ## Local Installation and Setup
 
@@ -107,14 +126,22 @@ npm install
 
 Create a `.env` file using `.env.example`.
 
-Configure:
+Configure your backend environment variables:
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_strong_jwt_secret
 CLIENT_URL=http://localhost:5173
+
+CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 ```
+
+Use the MongoDB environment variable name expected by your backend configuration.
+
+Create a Cloudinary account to obtain your Cloudinary credentials.
 
 Start backend:
 
@@ -147,6 +174,24 @@ npm run dev
 
 Frontend runs at `http://localhost:5173`.
 
+## Student Profile Image API
+
+All image upload endpoints require JWT authentication.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/upload/students/:id/image` | Upload or replace student profile image |
+| DELETE | `/api/upload/students/:id/image` | Remove student profile image |
+
+### Upload Details
+
+- Request content type: `multipart/form-data`
+- Form field name: `image`
+- Supported formats: JPEG, PNG and WEBP
+- Maximum file size: 5 MB
+- Images are stored in Cloudinary.
+- Image URL and Cloudinary public ID are saved in MongoDB.
+
 ## Backend API Testing
 
 The backend uses Jest and Supertest for automated API testing.
@@ -167,8 +212,6 @@ The backend uses Jest and Supertest for automated API testing.
 - Temporary MongoDB database connection
 
 ### Run Backend Tests
-
-Open a terminal:
 
 ```bash
 cd server
@@ -217,7 +260,8 @@ GitHub Actions automatically checks the project whenever code is pushed to the `
 
 The workflow reports failure if either job fails.
 
-**GitHub Actions Status:**  
+**GitHub Actions Status:**
+
 https://github.com/what71323-coder/student-management-system-fullstack/actions
 
 ## Main API Routes
@@ -243,6 +287,7 @@ Protected routes require a valid JWT Bearer token. Admin routes require admin au
 - Configure the backend root directory.
 - Add production environment variables.
 - Connect MongoDB Atlas.
+- Add Cloudinary credentials.
 - Deploy the Node.js/Express application.
 
 ### Frontend – Vercel
@@ -261,9 +306,12 @@ Never commit real `.env` files or secrets to GitHub.
 ### Backend
 
 - `PORT`
-- `MONGO_URI`
+- `MONGO_URI` (or the variable name used in your backend configuration)
 - `JWT_SECRET`
 - `CLIENT_URL`
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
 
 ### Frontend
 
@@ -280,6 +328,18 @@ Use placeholder values in `.env.example` files.
 - Search, filter, sorting and pagination tested.
 - Frontend and backend deployed successfully.
 
+### Day 41 – Local Verification
+
+- Student profile image upload tested.
+- Image preview tested.
+- Upload progress tested.
+- Existing image replacement tested.
+- Image removal tested.
+- Image persistence after page refresh tested.
+- Frontend production build completed successfully.
+
+**Note:** Day 41 image upload functionality has been tested locally. Production verification of the new image upload feature requires deployment with Cloudinary environment variables configured.
+
 ## Screenshots
 
 Add screenshots of the following:
@@ -292,6 +352,8 @@ Add screenshots of the following:
 6. Admin Users Page
 7. Backend API Test Results
 8. GitHub Actions Successful Workflow
+9. Student Profile Image Upload
+10. Image Preview and Upload Progress
 
 ## Author
 

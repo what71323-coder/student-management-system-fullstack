@@ -7,14 +7,14 @@ const swaggerSpec = require("./docs/swagger");
 const studentRoutes = require("./routes/studentRoutes");
 const authRoutes = require("./routes/authRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-const logger = require("./middleware/logger");
+const uploadRoutes = require("./routes/uploadRoutes");
 
+const logger = require("./middleware/logger");
 const notFoundMiddleware = require("./middleware/notFoundMiddleware");
 const errorMiddleware = require("./middleware/errorMiddleware");
 
 const app = express();
 
-// CORS Configuration
 // CORS Configuration
 const allowedOrigin =
     process.env.CLIENT_URL || "http://localhost:5173";
@@ -59,6 +59,7 @@ app.get("/api-docs.json", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/upload", uploadRoutes);
 
 // 404 middleware
 app.use(notFoundMiddleware);

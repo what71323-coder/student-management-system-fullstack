@@ -76,3 +76,85 @@
     .student-form-actions { flex-wrap: wrap; }
     .pagination { gap: 8px; }
 }
+
+/* Student Profile Image Management */
+
+.student-image-manager {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 125px;
+}
+
+.student-profile-image,
+.student-profile-placeholder {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+}
+
+.student-profile-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.student-image-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.image-upload-label {
+    display: inline-block;
+    padding: 7px 10px;
+    background: #2563eb;
+    color: white;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.image-upload-label:hover {
+    background: #1d4ed8;
+}
+
+.image-upload-label:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.student-page .student-image-controls .delete-button {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.image-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 110px;
+    font-size: 12px;
+}
+
+.image-progress progress {
+    width: 75px;
+    height: 8px;
+}
+
+.image-error {
+    color: #b91c1c;
+    font-size: 11px;
+    max-width: 140px;
+    white-space: normal;
+    text-align: center;
+}

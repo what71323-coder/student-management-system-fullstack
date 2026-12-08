@@ -4,6 +4,8 @@
     email: string;
     course: string;
     enrollmentYear: number;
+    profileImage?: string;
+    profileImagePublicId?: string;
     createdAt?: string;
     updatedAt?: string;
 }

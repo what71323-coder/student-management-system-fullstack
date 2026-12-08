@@ -33,6 +33,18 @@ const studentSchema = new mongoose.Schema(
                 validator: Number.isInteger,
                 message: "Enrollment year must be a whole number"
             }
+        },
+
+        // Student Profile Image
+        profileImage: {
+            type: String,
+            default: ""
+        },
+
+        // Cloudinary Public ID
+        profileImagePublicId: {
+            type: String,
+            default: ""
         }
     },
     {
