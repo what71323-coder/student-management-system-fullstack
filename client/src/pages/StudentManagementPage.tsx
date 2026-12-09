@@ -1,9 +1,10 @@
-﻿import { useEffect, useState } from "react";
+﻿import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { studentService } from "../services/studentService";
 import type { StudentData } from "../services/studentService";
 import type { Student } from "../types/api";
 import StudentImageManager from "../components/StudentImageManager";
+import { useSocket } from "../context/SocketContext";
 
 function getErrorMessage(error: unknown) {
     const err = error as {
@@ -26,6 +27,7 @@ const emptyForm: StudentData = {
 };
 
 export default function StudentManagementPage() {
+    const { socket, connected } = useSocket();
     const [students, setStudents] = useState<Student[]>([]);
     const [form, setForm] = useState<StudentData>(emptyForm);
     const [editingId, setEditingId] = useState<string | null>(null);
@@ -48,7 +50,7 @@ export default function StudentManagementPage() {
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
 
-    async function loadStudents() {
+    const loadStudents = useCallback(async () => {
         setLoading(true);
         setError("");
 
@@ -73,11 +75,29 @@ export default function StudentManagementPage() {
         } finally {
             setLoading(false);
         }
-    }
+    }, [search, course, enrollmentYear, sortBy, order, page]);
 
     useEffect(() => {
         void loadStudents();
-    }, [search, course, enrollmentYear, sortBy, order, page]);
+    }, [loadStudents]);
+
+    useEffect(() => {
+        if (!socket) return;
+
+        const refreshStudents = () => {
+            void loadStudents();
+        };
+
+        socket.on("student:created", refreshStudents);
+        socket.on("student:updated", refreshStudents);
+        socket.on("student:deleted", refreshStudents);
+
+        return () => {
+            socket.off("student:created", refreshStudents);
+            socket.off("student:updated", refreshStudents);
+            socket.off("student:deleted", refreshStudents);
+        };
+    }, [socket, loadStudents]);
 
     function updateField(field: keyof StudentData, value: string) {
         setForm(current => ({
@@ -181,6 +201,7 @@ export default function StudentManagementPage() {
                 <div>
                     <h1>Student Management</h1>
                     <p>Manage student records and profile images</p>
+                    <span className={connected ? "socket-online" : "socket-offline"}>{connected ? "Live updates connected" : "Live updates disconnected"}</span>
                 </div>
             </header>
 
@@ -405,3 +426,4 @@ export default function StudentManagementPage() {
         </main>
     );
 }
+

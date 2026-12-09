@@ -158,3 +158,132 @@
     white-space: normal;
     text-align: center;
 }
+
+/* Day 42 - Socket.IO and Notifications */
+.dashboard-notifications {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+}
+
+.socket-online {
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.socket-offline {
+    color: #b45309;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notification-wrapper {
+    position: relative;
+    display: inline-block;
+    z-index: 20;
+}
+
+.notification-bell {
+    position: relative;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notification-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    margin-left: 7px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #dc2626;
+    color: white;
+    font-size: 11px;
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(360px, calc(100vw - 30px));
+    max-height: 430px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .15);
+    color: #1e293b;
+}
+
+.notification-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-header button,
+.notification-item button {
+    border: 0;
+    background: #2563eb;
+    color: white;
+    border-radius: 5px;
+    padding: 6px 9px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.notification-header button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-item.unread {
+    background: #eff6ff;
+}
+
+.notification-item p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+.notification-item small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.notification-empty,
+.notification-error {
+    padding: 12px;
+    font-size: 13px;
+}
+
+.notification-error {
+    color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .notification-dropdown {
+        right: -10px;
+    }
+}

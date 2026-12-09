@@ -1,6 +1,7 @@
 ﻿
 const mongoose = require("mongoose");
 const Student = require("../models/Student");
+const { publishStudentChange } = require("../services/notificationService");
 
 // Success response
 const successResponse = (res, statusCode, message, data) => {
@@ -213,6 +214,8 @@ const createStudent = async (req, res) => {
             enrollmentYear: Number(req.body.enrollmentYear)
         });
 
+        await publishStudentChange("student:created", student, req.userId);
+
         return successResponse(
             res,
             201,
@@ -257,6 +260,8 @@ const updateStudent = async (req, res) => {
             return errorResponse(res, 404, "Student not found");
         }
 
+        await publishStudentChange("student:updated", student, req.userId);
+
         return successResponse(
             res,
             200,
@@ -282,6 +287,8 @@ const deleteStudent = async (req, res) => {
         if (!student) {
             return errorResponse(res, 404, "Student not found");
         }
+
+        await publishStudentChange("student:deleted", student, req.userId);
 
         return successResponse(
             res,
@@ -352,5 +359,6 @@ module.exports = {
     searchStudents,
     getStudentCount
 };
+
 
 

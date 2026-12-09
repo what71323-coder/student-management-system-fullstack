@@ -360,3 +360,145 @@ Add screenshots of the following:
 Student Management System – Full Stack Project
 
 Developed as part of the MERN Stack Internship.
+---
+
+## Real-Time Updates and Notifications – Day 42
+
+The application uses Socket.IO to provide real-time student updates and user-specific notifications without requiring a page refresh.
+
+### Socket.IO Features
+
+- Real-time student creation events.
+- Real-time student update events.
+- Real-time student deletion events.
+- JWT authentication for Socket.IO connections.
+- Authenticated users join their own private notification rooms.
+- Automatic socket reconnection.
+- Socket connection and disconnection handling.
+- User-specific notification delivery.
+
+### Technologies
+
+- Socket.IO – Backend real-time communication.
+- socket.io-client – React frontend connection.
+- JWT – Socket authentication.
+- MongoDB and Mongoose – Persistent notification storage.
+
+### Socket Authentication
+
+The frontend connects to the Socket.IO server using the JWT token:
+
+```javascript
+io(SOCKET_URL, {
+    auth: {
+        token: jwtToken
+    }
+});
+```
+
+The backend validates the token and associates the authenticated user with a private room.
+
+Users who are not authenticated cannot access authenticated socket features.
+
+### Real-Time Socket Events
+
+| Event | Purpose |
+|---|---|
+| `student:created` | Broadcast when a student is created |
+| `student:updated` | Broadcast when a student is updated |
+| `student:deleted` | Broadcast when a student is deleted |
+| `notification:new` | Deliver a new notification to its recipient |
+
+Student event payloads contain student information. Notification events contain the newly created notification record.
+
+### Notification REST API
+
+All notification endpoints require JWT authentication.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/notifications` | Fetch notifications |
+| GET | `/api/notifications/unread-count` | Get unread notification count |
+| PATCH | `/api/notifications/read-all` | Mark all notifications as read |
+| PATCH | `/api/notifications/:id/read` | Mark a notification as read |
+
+### Notification Features
+
+- Persistent notifications stored in MongoDB.
+- Notification recipient identification.
+- Student created, updated and deleted notification types.
+- Read and unread notification status.
+- Unread notification counter.
+- Mark individual notification as read.
+- Mark all notifications as read.
+- Notification history retrieval.
+- Users do not receive notifications for their own student actions.
+
+### Environment Configuration
+
+Backend `.env`:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_strong_jwt_secret
+CLIENT_URL=http://localhost:5173
+```
+
+Frontend `.env`:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Optional frontend Socket.IO URL:
+
+```env
+VITE_SOCKET_URL=http://localhost:5000
+```
+
+If `VITE_SOCKET_URL` is not configured, the frontend can derive the socket server URL from `VITE_API_URL`.
+
+Never commit real environment variables or credentials to GitHub.
+
+### Run the Application
+
+Backend:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+Frontend (open another terminal):
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+### Day 42 Manual Testing Checklist
+
+- [ ] Socket connection established after login.
+- [ ] Student creation updates other connected users.
+- [ ] Student update reaches other connected users.
+- [ ] Student deletion reaches other connected users.
+- [x] New notification received successfully.
+- [x] Mark notification as read.
+- [x] Mark all notifications as read.
+- [x] Socket disconnects after logout.
+- [x] Socket reconnects after backend restart.
+
+### Day 42 Build Verification
+
+- Frontend production build completed successfully.
+- Socket.IO connection tested.
+- Notification delivery tested.
+- Notification read status tested.
+- Logout disconnection tested.
+- Automatic reconnection tested.
+
+Additional screenshots and final multi-user verification should be included before final project submission.
+

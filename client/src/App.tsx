@@ -1,19 +1,28 @@
 ﻿import { BrowserRouter, Routes, Route, Navigate, Link } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { SocketProvider, useSocket } from "./context/SocketContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import StudentManagementPage from "./pages/StudentManagementPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
+import NotificationBell from "./components/NotificationBell";
 import "./styles/auth.css";
 import "./styles/students.css";
 
 function Dashboard() {
     const { user, logout } = useAuth();
+    const { connected } = useSocket();
 
     return (
         <main className="dashboard-container">
             <h1>Student Management Dashboard</h1>
+            <div className="dashboard-notifications">
+                <NotificationBell />
+                <span className={connected ? "socket-online" : "socket-offline"}>
+                    {connected ? "Live connection connected" : "Connecting..."}
+                </span>
+            </div>
             <p>Welcome, {user?.name}!</p>
             <p>Email: {user?.email}</p>
             <p>Role: {user?.role}</p>
@@ -51,7 +60,9 @@ export default function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <AppRoutes />
+                <SocketProvider>
+                    <AppRoutes />
+                </SocketProvider>
             </AuthProvider>
         </BrowserRouter>
     );
