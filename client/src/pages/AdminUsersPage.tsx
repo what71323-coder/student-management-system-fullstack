@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import { api } from "../services/api";
+import UserStatus from "../components/UserStatus";
 
 interface AdminUser {
     _id: string;
@@ -14,16 +15,31 @@ export default function AdminUsersPage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
+        let active = true;
+
         api.get<{ data: AdminUser[] }>("/admin/users")
-            .then(response => setUsers(response.data.data))
-            .catch(err => setError(err.response?.data?.message || "Unable to load users."))
-            .finally(() => setLoading(false));
+            .then(response => {
+                if (active) setUsers(response.data.data);
+            })
+            .catch(err => {
+                if (active) {
+                    setError(err.response?.data?.message || "Unable to load users.");
+                }
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+
+        return () => {
+            active = false;
+        };
     }, []);
 
     return (
         <main className="student-page">
             <h1>Admin - User Management</h1>
             <p>Only administrators can access this page.</p>
+            <p>Live user presence: online/offline status updates automatically.</p>
 
             {loading && <p>Loading users...</p>}
             {error && <p className="student-error">{error}</p>}
@@ -36,6 +52,7 @@ export default function AdminUsersPage() {
                                 <th>Name</th>
                                 <th>Email</th>
                                 <th>Role</th>
+                                <th>Presence Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,6 +61,9 @@ export default function AdminUsersPage() {
                                     <td>{user.name}</td>
                                     <td>{user.email}</td>
                                     <td>{user.role}</td>
+                                    <td>
+                                        <UserStatus userId={user._id} />
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>

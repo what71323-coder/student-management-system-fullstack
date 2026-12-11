@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+﻿const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
     name: {
@@ -21,21 +21,26 @@ const userSchema = new mongoose.Schema({
         select: false
     },
     role: {
-    type: String,
-    enum: ["user", "admin"],
-    default: "user"
-},
-
-profileImage: {
-    type: String,
-    default: ""
-},
-
-profileImagePublicId: {
-    type: String,
-    default: ""
-}
-
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
+    },
+    profileImage: {
+        type: String,
+        default: ""
+    },
+    profileImagePublicId: {
+        type: String,
+        default: ""
+    },
+    isOnline: {
+        type: Boolean,
+        default: false
+    },
+    lastSeen: {
+        type: Date,
+        default: null
+    }
 }, {
     timestamps: true
 });

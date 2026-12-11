@@ -287,3 +287,55 @@
         right: -10px;
     }
 }
+
+/* Day 43 - User Presence */
+.user-status {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user-status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.user-status-online .user-status-dot {
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.13);
+}
+
+.user-status-online {
+    color: #15803d;
+}
+
+.user-status-offline .user-status-dot {
+    background: #9ca3af;
+}
+
+.user-status-offline {
+    color: #6b7280;
+}
+
+.user-status-unknown .user-status-dot {
+    background: #d97706;
+}
+
+.user-status-unknown {
+    color: #b45309;
+}
+
+.user-last-seen {
+    display: block;
+    flex-basis: 100%;
+    margin-left: 16px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #6b7280;
+}

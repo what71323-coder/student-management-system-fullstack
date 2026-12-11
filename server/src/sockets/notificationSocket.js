@@ -1,5 +1,6 @@
 ﻿const { Server } = require("socket.io");
 const socketAuth = require("../middleware/socketAuth");
+const registerPresenceSocket = require("./presenceSocket");
 
 let io;
 
@@ -32,6 +33,9 @@ const initializeSocket = (httpServer) => {
             userId: user.id,
             message: "Socket connected successfully"
         });
+
+        // Day 43: Online/offline presence tracking
+        registerPresenceSocket(io, socket);
 
         socket.on("disconnect", (reason) => {
             console.log(`Socket disconnected: ${user.id} - ${reason}`);

@@ -3,20 +3,30 @@ import type { ReactNode } from "react";
 import { io, Socket } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 
+export interface PresenceUser {
+    userId: string;
+    name: string;
+    isOnline: boolean;
+    lastSeen: string | null;
+}
+
 interface SocketContextType {
     socket: Socket | null;
     connected: boolean;
+    presenceUsers: Record<string, PresenceUser>;
 }
 
 const SocketContext = createContext<SocketContextType>({
     socket: null,
-    connected: false
+    connected: false,
+    presenceUsers: {}
 });
 
 export function SocketProvider({ children }: { children: ReactNode }) {
     const { user } = useAuth();
     const [socket, setSocket] = useState<Socket | null>(null);
     const [connected, setConnected] = useState(false);
+    const [presenceUsers, setPresenceUsers] = useState<Record<string, PresenceUser>>({});
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -24,6 +34,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
         if (!user || !token) {
             setConnected(false);
             setSocket(null);
+            setPresenceUsers({});
             return;
         }
 
@@ -55,6 +66,21 @@ export function SocketProvider({ children }: { children: ReactNode }) {
             console.error("Socket connection error:", error.message);
         });
 
+        // Receive current online/offline users
+        newSocket.on("presence:list", (users: PresenceUser[]) => {
+            setPresenceUsers(
+                Object.fromEntries(users.map(item => [item.userId, item]))
+            );
+        });
+
+        // Receive live status changes
+        newSocket.on("presence:update", (updatedUser: PresenceUser) => {
+            setPresenceUsers(previous => ({
+                ...previous,
+                [updatedUser.userId]: updatedUser
+            }));
+        });
+
         setSocket(newSocket);
 
         return () => {
@@ -62,11 +88,12 @@ export function SocketProvider({ children }: { children: ReactNode }) {
             newSocket.disconnect();
             setConnected(false);
             setSocket(null);
+            setPresenceUsers({});
         };
     }, [user?.id]);
 
     return (
-        <SocketContext.Provider value={{ socket, connected }}>
+        <SocketContext.Provider value={{ socket, connected, presenceUsers }}>
             {children}
         </SocketContext.Provider>
     );
