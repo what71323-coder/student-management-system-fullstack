@@ -1,4 +1,4 @@
-const User = require("../models/User");
+﻿const User = require("../models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -87,7 +87,7 @@ const login = async (req, res, next) => {
         }
 
         const token = jwt.sign(
-            { userId: user._id },
+            { userId: user._id, tokenVersion: user.tokenVersion || 0 },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
@@ -168,3 +168,4 @@ const changePassword = async (req, res, next) => {
 };
 
 module.exports = { register, login, getMe, changePassword };
+

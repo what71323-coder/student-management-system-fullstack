@@ -38,6 +38,7 @@ export default function LoginPage() {
                 <label>Password</label>
                 <input type="password" value={password} onChange={e => setPassword(e.target.value)} required />
 
+                <p><Link to="/forgot-password">Forgot Password?</Link></p>
                 <button type="submit" disabled={submitting}>
                     {submitting ? "Logging in..." : "Login"}
                 </button>
@@ -47,3 +48,4 @@ export default function LoginPage() {
         </main>
     );
 }
+

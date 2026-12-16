@@ -63,3 +63,17 @@
     padding: 30px;
     font-family: Arial, sans-serif;
 }
+
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.password-toggle input {
+    width: auto;
+    cursor: pointer;
+}

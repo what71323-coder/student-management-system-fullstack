@@ -4,6 +4,8 @@ import { SocketProvider, useSocket } from "./context/SocketContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import StudentManagementPage from "./pages/StudentManagementPage";
 import AdminUsersPage from "./pages/AdminUsersPage";
 import NotificationBell from "./components/NotificationBell";
@@ -41,6 +43,8 @@ function AppRoutes() {
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/reset-password/:token" element={<ResetPasswordPage />} />
 
             <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />
@@ -67,3 +71,4 @@ export default function App() {
         </BrowserRouter>
     );
 }
+

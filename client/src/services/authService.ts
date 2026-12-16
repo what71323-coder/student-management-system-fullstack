@@ -32,8 +32,25 @@ export const authService = {
         return response.data.data;
     },
 
+    async forgotPassword(email: string) {
+        const response = await api.post<ApiResponse<null>>(
+            "/auth/forgot-password",
+            { email }
+        );
+        return response.data;
+    },
+
+    async resetPassword(token: string, newPassword: string) {
+        const response = await api.post<ApiResponse<null>>(
+            `/auth/reset-password/${encodeURIComponent(token)}`,
+            { newPassword }
+        );
+        return response.data;
+    },
+
     logout() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
     },
 };
+
